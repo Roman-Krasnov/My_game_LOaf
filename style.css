@@ -1,0 +1,49 @@
+#game {
+    width: 800px;
+    height: 200px;
+    border: 1px solid black;
+    position: relative;
+    overflow: hidden;
+}
+
+#drone {
+    width: 40px;
+    height: 40px;
+    background: blue;
+    position: absolute;
+    bottom: 60px; /* 🔥 тепер він летить */
+}
+
+.enemy {
+    width: 30px;
+    height: 40px;
+    position: absolute;
+    bottom: 0;
+    right: -30px;
+}
+
+.air {
+    background: red;
+    height: 40px;
+    bottom: 0;
+}
+
+.refinery {
+    background: green;
+    height: 60px;
+    bottom: 0;
+}
+.bullet {
+    width: 10px;
+    height: 5px;
+    background: black;
+    position: absolute;
+    bottom: 70px; /* 🔥 підняли кулю */
+    left: 50px;
+}
+
+.enemyDrone {
+    background: purple;
+    height: 30px;
+    bottom: 60px; /* летить */
+}

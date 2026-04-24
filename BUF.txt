@@ -1,0 +1,183 @@
+let drone = document.getElementById("drone");
+let game = document.getElementById("game");
+
+let isJumping = false;
+let score = 0;
+let baseHeight = 60;
+
+// 🎮 КЕРУВАННЯ
+document.addEventListener("keydown", function(e) {
+    if (e.code === "Space") jump();
+    if (e.code === "KeyF") shoot();
+});
+
+// 🦘 СТРИБОК
+
+function jump() {
+    if (isJumping) return;
+    isJumping = true;
+
+    let pos = baseHeight;
+
+    let up = setInterval(() => {
+        if (pos >= 140) {
+            clearInterval(up);
+
+            let down = setInterval(() => {
+                if (pos <= baseHeight) {
+                    clearInterval(down);
+                    isJumping = false;
+                }
+                pos -= 5;
+                drone.style.bottom = pos + "px";
+            }, 20);
+
+        }
+        pos += 5;
+        drone.style.bottom = pos + "px";
+    }, 20);
+}
+/*
+function jump() {
+    if (isJumping) return;
+    isJumping = true;
+
+    let pos = 0;
+    let up = setInterval(() => {
+        if (pos >= 100) {
+            clearInterval(up);
+            let down = setInterval(() => {
+                if (pos <= 0) {
+                    clearInterval(down);
+                    isJumping = false;
+                }
+                pos -= 5;
+                drone.style.bottom = pos + "px";
+            }, 20);
+        }
+        pos += 5;
+        drone.style.bottom = pos + "px";
+    }, 20);
+}
+*/
+/*
+// 🔫 СТРІЛЬБА
+function shoot() {
+    let bullet = document.createElement("div");
+    bullet.classList.add("bullet");
+    game.appendChild(bullet);
+
+    let move = setInterval(() => {
+        let left = parseInt(bullet.style.left || 50);
+        bullet.style.left = left + 10 + "px";
+
+        let enemies = document.querySelectorAll(".refinery");
+
+        enemies.forEach(enemy => {
+            if (isCollision(bullet, enemy)) {
+                enemy.remove();
+                bullet.remove();
+                score++;
+                clearInterval(move);
+            }
+        });
+
+        if (left > 800) {
+            bullet.remove();
+            clearInterval(move);
+        }
+    }, 20);
+}
+*/
+// 🎯 СПАВН ВОРОГІВ
+
+setInterval(() => {
+    let enemy = document.createElement("div");
+
+    let type = Math.random() > 0.5 ? "air" : "refinery";
+    enemy.classList.add("enemy", type);
+
+    game.appendChild(enemy);
+
+    let pos = 800;
+
+    let move = setInterval(() => {
+        pos -= 5;
+        enemy.style.left = pos + "px";
+
+        // ❌ ППО — треба перелетіти
+        if (type === "air" && isCollision(drone, enemy)) {
+            gameOver();
+        }
+
+        // 🏆 НПЗ — перемога
+        if (type === "refinery" && isCollision(drone, enemy)) {
+            win();
+        }
+
+        if (pos < -30) {
+            enemy.remove();
+            clearInterval(move);
+        }
+    }, 20);
+
+}, 2000);
+
+/*
+setInterval(() => {
+    let enemy = document.createElement("div");
+
+    let type = Math.random() > 0.5 ? "air" : "refinery";
+    enemy.classList.add("enemy", type);
+
+    game.appendChild(enemy);
+
+    let pos = 800;
+
+    let move = setInterval(() => {
+        pos -= 5;
+        enemy.style.left = pos + "px";
+
+        // 💥 ППО → треба перестрибнути
+        if (type === "air" && isCollision(drone, enemy)) {
+            gameOver();
+        }
+
+        // 💥 НПЗ → якщо не знищив
+        if (type === "refinery" && pos < 0) {
+            gameOver();
+        }
+
+        if (pos < -30) {
+            enemy.remove();
+            clearInterval(move);
+        }
+    }, 20);
+
+}, 2000);
+*/
+
+// 💥 ЗІТКНЕННЯ
+function isCollision(a, b) {
+    let aRect = a.getBoundingClientRect();
+    let bRect = b.getBoundingClientRect();
+
+    return !(
+        aRect.right < bRect.left ||
+        aRect.left > bRect.right ||
+        aRect.bottom < bRect.top ||
+        aRect.top > bRect.bottom
+    );
+}
+
+//Перемога
+function win() {
+    alert("Перемога! НПЗ знищено 💥");
+    location.reload();
+}
+
+// ☠️ GAME OVER
+function gameOver() {
+    alert("Game Over! Score: " + score);
+    location.reload();
+}
