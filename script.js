@@ -1,7 +1,7 @@
 let drone = document.getElementById("drone");
 let game = document.getElementById("game");
 
-let baseHeight = 60;
+let baseHeight = 180;
 let isJumping = false;
 
 let spawnCount = 0;
@@ -26,7 +26,7 @@ function jump() {
     let pos = baseHeight;
 
     let up = setInterval(() => {
-        if (pos >= 140) {
+        if (pos >= 310) {
             clearInterval(up);
 
             let down = setInterval(() => {
@@ -180,7 +180,7 @@ function isCollision(a, b) {
 // 🏆 WIN
 function win() {
     gameEnded = true;
-    alert("🏆 Перемога! Натисни R для рестарту");
+    alert("🏆 Перемога! НПЗ знищено 💥\n Натисни R для рестарту");
 }
 
 // ☠️ GAME OVER
